@@ -1,0 +1,1312 @@
+{
+ "categories": [
+  [
+   "pdf",
+   "PDF Conversion"
+  ],
+  [
+   "to-pdf",
+   "Convert to PDF"
+  ],
+  [
+   "organize",
+   "Organize PDF"
+  ],
+  [
+   "edit",
+   "Edit PDF"
+  ],
+  [
+   "optimize",
+   "Compress & Resize"
+  ],
+  [
+   "security",
+   "PDF Security"
+  ],
+  [
+   "spreadsheet",
+   "Documents & Spreadsheets"
+  ],
+  [
+   "image-convert",
+   "Image Conversion"
+  ],
+  [
+   "image",
+   "Image Tools"
+  ],
+  [
+   "advanced",
+   "OCR & Advanced"
+  ]
+ ],
+ "tools": [
+  {
+   "slug": "pdf-to-jpg",
+   "name": "PDF to JPG",
+   "category": "pdf",
+   "description": "Turn every PDF page into a JPG image.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "JPG",
+   "keywords": "convert image",
+   "live": true,
+   "popular": true,
+   "options": [
+    {
+     "name": "dpi",
+     "label": "Resolution (DPI)",
+     "type": "select",
+     "default": "150",
+     "choices": [
+      [
+       "96",
+       "96 - small"
+      ],
+      [
+       "150",
+       "150 - recommended"
+      ],
+      [
+       "300",
+       "300 - print"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pdf-to-png",
+   "name": "PDF to PNG",
+   "category": "pdf",
+   "description": "Turn every PDF page into a lossless PNG.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PNG",
+   "keywords": "convert image",
+   "live": true,
+   "options": [
+    {
+     "name": "dpi",
+     "label": "Resolution (DPI)",
+     "type": "select",
+     "default": "150",
+     "choices": [
+      [
+       "96",
+       "96 - small"
+      ],
+      [
+       "150",
+       "150 - recommended"
+      ],
+      [
+       "300",
+       "300 - print"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pdf-to-word",
+   "name": "PDF to Word",
+   "category": "pdf",
+   "description": "Convert a text PDF into an editable DOCX.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "DOCX",
+   "keywords": "convert docx doc",
+   "live": true,
+   "popular": true,
+   "limitation": "Complex layouts and fonts may differ. Scanned PDFs need OCR PDF."
+  },
+  {
+   "slug": "pdf-to-txt",
+   "name": "PDF to Text",
+   "category": "pdf",
+   "description": "Extract selectable text from a PDF.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "TXT",
+   "keywords": "extract text txt",
+   "live": true,
+   "limitation": "Works on selectable text only."
+  },
+  {
+   "slug": "merge-pdf",
+   "name": "Merge PDF",
+   "category": "organize",
+   "description": "Combine several PDFs into one, in the order you choose.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "combine join",
+   "live": true,
+   "popular": true,
+   "multiple": true,
+   "min": 2
+  },
+  {
+   "slug": "split-pdf",
+   "name": "Split PDF",
+   "category": "organize",
+   "description": "Split a PDF into single pages or custom ranges.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF / ZIP",
+   "keywords": "separate cut",
+   "live": true,
+   "popular": true,
+   "options": [
+    {
+     "name": "ranges",
+     "label": "Ranges (blank = every page, ; separates files)",
+     "type": "text",
+     "placeholder": "1-3;4-6",
+     "required": false
+    }
+   ]
+  },
+  {
+   "slug": "extract-pdf-pages",
+   "name": "Extract PDF Pages",
+   "category": "organize",
+   "description": "Keep only the pages you pick.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "select copy duplicate",
+   "live": true,
+   "options": [
+    {
+     "name": "pages",
+     "label": "Pages to extract",
+     "type": "text",
+     "placeholder": "1-3,5",
+     "required": true
+    }
+   ]
+  },
+  {
+   "slug": "delete-pdf-pages",
+   "name": "Delete PDF Pages",
+   "category": "organize",
+   "description": "Remove unwanted pages.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "remove",
+   "live": true,
+   "options": [
+    {
+     "name": "pages",
+     "label": "Pages to delete",
+     "type": "text",
+     "placeholder": "2,4-5",
+     "required": true
+    }
+   ]
+  },
+  {
+   "slug": "reorder-pdf-pages",
+   "name": "Reorder PDF Pages",
+   "category": "organize",
+   "description": "Set a new page order.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "arrange sort organize",
+   "live": true,
+   "options": [
+    {
+     "name": "order",
+     "label": "New order (every page once)",
+     "type": "text",
+     "placeholder": "3,1,2",
+     "required": true
+    }
+   ]
+  },
+  {
+   "slug": "rotate-pdf",
+   "name": "Rotate PDF",
+   "category": "organize",
+   "description": "Rotate all or selected pages.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "turn orientation",
+   "live": true,
+   "options": [
+    {
+     "name": "angle",
+     "label": "Rotate clockwise",
+     "type": "select",
+     "default": "90",
+     "choices": [
+      [
+       "90",
+       "90°"
+      ],
+      [
+       "180",
+       "180°"
+      ],
+      [
+       "270",
+       "270°"
+      ]
+     ]
+    },
+    {
+     "name": "pages",
+     "label": "Pages (blank = all)",
+     "type": "text",
+     "placeholder": "1,3",
+     "required": false
+    }
+   ]
+  },
+  {
+   "slug": "compress-pdf",
+   "name": "Compress PDF",
+   "category": "optimize",
+   "description": "Reduce PDF size by optimising images and structure.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "reduce shrink optimize size",
+   "live": true,
+   "popular": true,
+   "options": [
+    {
+     "name": "level",
+     "label": "Compression level",
+     "type": "select",
+     "default": "recommended",
+     "choices": [
+      [
+       "low",
+       "Low compression"
+      ],
+      [
+       "recommended",
+       "Recommended"
+      ],
+      [
+       "high",
+       "High compression"
+      ]
+     ]
+    }
+   ],
+   "limitation": "Text-only PDFs are often already small and may not shrink."
+  },
+  {
+   "slug": "protect-pdf",
+   "name": "Protect PDF",
+   "category": "security",
+   "description": "Add an AES-256 password to a PDF.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "encrypt lock password",
+   "live": true,
+   "options": [
+    {
+     "name": "password",
+     "label": "Password",
+     "type": "password",
+     "required": true
+    }
+   ]
+  },
+  {
+   "slug": "unlock-pdf",
+   "name": "Unlock PDF",
+   "category": "security",
+   "description": "Remove the password from a PDF you are authorised to open.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "decrypt password",
+   "live": true,
+   "options": [
+    {
+     "name": "password",
+     "label": "Password",
+     "type": "password",
+     "required": true
+    }
+   ],
+   "limitation": "You must know the password. FILEQORA does not crack or bypass encryption."
+  },
+  {
+   "slug": "remove-pdf-metadata",
+   "name": "Remove PDF Metadata",
+   "category": "security",
+   "description": "Strip author, title and other document properties.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "privacy clean properties",
+   "live": true
+  },
+  {
+   "slug": "pdf-info",
+   "name": "PDF Information",
+   "category": "advanced",
+   "description": "See page count, size, version and properties.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "TXT",
+   "keywords": "viewer page counter metadata",
+   "live": true
+  },
+  {
+   "slug": "jpg-to-pdf",
+   "name": "JPG to PDF",
+   "category": "to-pdf",
+   "description": "Combine JPG, PNG, WEBP, BMP or TIFF images into one PDF.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp",
+    "bmp",
+    "tif",
+    "tiff"
+   ],
+   "output": "PDF",
+   "keywords": "image to pdf multiple images scan png",
+   "live": true,
+   "popular": true,
+   "multiple": true,
+   "options": [
+    {
+     "name": "page_size",
+     "label": "Page size",
+     "type": "select",
+     "default": "fit",
+     "choices": [
+      [
+       "fit",
+       "Fit to image"
+      ],
+      [
+       "a4",
+       "A4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "word-to-pdf",
+   "name": "Word to PDF",
+   "category": "to-pdf",
+   "description": "Convert DOCX documents to PDF.",
+   "accept": [
+    "docx"
+   ],
+   "output": "PDF",
+   "keywords": "doc convert",
+   "live": true,
+   "popular": true,
+   "limitation": "Fonts not installed on the server may change the layout."
+  },
+  {
+   "slug": "excel-to-pdf",
+   "name": "Excel to PDF",
+   "category": "to-pdf",
+   "description": "Convert XLSX workbooks to PDF.",
+   "accept": [
+    "xlsx"
+   ],
+   "output": "PDF",
+   "keywords": "xls spreadsheet",
+   "live": true,
+   "popular": true,
+   "limitation": "Wide sheets may spill onto extra pages. Set the print area in Excel first."
+  },
+  {
+   "slug": "powerpoint-to-pdf",
+   "name": "PowerPoint to PDF",
+   "category": "to-pdf",
+   "description": "Convert PPTX slides to PDF.",
+   "accept": [
+    "pptx"
+   ],
+   "output": "PDF",
+   "keywords": "ppt pptx slides",
+   "live": true,
+   "limitation": "Animations are not preserved. Fonts not installed on the server may change the layout."
+  },
+  {
+   "slug": "txt-to-pdf",
+   "name": "TXT to PDF",
+   "category": "to-pdf",
+   "description": "Turn a plain text file into a PDF.",
+   "accept": [
+    "txt"
+   ],
+   "output": "PDF",
+   "keywords": "text",
+   "live": true
+  },
+  {
+   "slug": "rtf-to-pdf",
+   "name": "RTF to PDF",
+   "category": "to-pdf",
+   "description": "Convert Rich Text documents to PDF.",
+   "accept": [
+    "rtf"
+   ],
+   "output": "PDF",
+   "keywords": "rich text",
+   "live": true,
+   "limitation": "Fonts not installed on the server may change the layout."
+  },
+  {
+   "slug": "excel-to-csv",
+   "name": "Excel to CSV",
+   "category": "spreadsheet",
+   "description": "Export every worksheet as CSV.",
+   "accept": [
+    "xlsx"
+   ],
+   "output": "CSV / ZIP",
+   "keywords": "xlsx spreadsheet",
+   "live": true,
+   "limitation": "Formatting and formulas are not kept."
+  },
+  {
+   "slug": "csv-to-excel",
+   "name": "CSV to Excel",
+   "category": "spreadsheet",
+   "description": "Turn a CSV file into an XLSX workbook.",
+   "accept": [
+    "csv"
+   ],
+   "output": "XLSX",
+   "keywords": "xlsx spreadsheet",
+   "live": true,
+   "limitation": "Values are stored as text."
+  },
+  {
+   "slug": "jpg-to-png",
+   "name": "JPG to PNG",
+   "category": "image-convert",
+   "description": "Convert JPG images to PNG.",
+   "accept": [
+    "jpg",
+    "jpeg"
+   ],
+   "output": "PNG",
+   "keywords": "image convert",
+   "live": true,
+   "multiple": true
+  },
+  {
+   "slug": "png-to-jpg",
+   "name": "PNG to JPG",
+   "category": "image-convert",
+   "description": "Convert PNG images to JPG.",
+   "accept": [
+    "png"
+   ],
+   "output": "JPG",
+   "keywords": "image convert",
+   "live": true,
+   "multiple": true
+  },
+  {
+   "slug": "jpg-to-webp",
+   "name": "JPG to WEBP",
+   "category": "image-convert",
+   "description": "Convert JPG images to WEBP.",
+   "accept": [
+    "jpg",
+    "jpeg"
+   ],
+   "output": "WEBP",
+   "keywords": "image convert",
+   "live": true,
+   "multiple": true
+  },
+  {
+   "slug": "png-to-webp",
+   "name": "PNG to WEBP",
+   "category": "image-convert",
+   "description": "Convert PNG images to WEBP.",
+   "accept": [
+    "png"
+   ],
+   "output": "WEBP",
+   "keywords": "image convert",
+   "live": true,
+   "multiple": true
+  },
+  {
+   "slug": "webp-to-jpg",
+   "name": "WEBP to JPG",
+   "category": "image-convert",
+   "description": "Convert WEBP images to JPG.",
+   "accept": [
+    "webp"
+   ],
+   "output": "JPG",
+   "keywords": "image convert",
+   "live": true,
+   "multiple": true
+  },
+  {
+   "slug": "webp-to-png",
+   "name": "WEBP to PNG",
+   "category": "image-convert",
+   "description": "Convert WEBP images to PNG.",
+   "accept": [
+    "webp"
+   ],
+   "output": "PNG",
+   "keywords": "image convert",
+   "live": true,
+   "multiple": true
+  },
+  {
+   "slug": "bmp-to-jpg",
+   "name": "BMP to JPG",
+   "category": "image-convert",
+   "description": "Convert BMP images to JPG.",
+   "accept": [
+    "bmp"
+   ],
+   "output": "JPG",
+   "keywords": "image convert",
+   "live": true,
+   "multiple": true
+  },
+  {
+   "slug": "tiff-to-jpg",
+   "name": "TIFF to JPG",
+   "category": "image-convert",
+   "description": "Convert TIFF images to JPG.",
+   "accept": [
+    "tif",
+    "tiff"
+   ],
+   "output": "JPG",
+   "keywords": "image convert",
+   "live": true,
+   "multiple": true
+  },
+  {
+   "slug": "compress-image",
+   "name": "Image Compressor",
+   "category": "image",
+   "description": "Make JPG, PNG and WEBP files smaller.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp"
+   ],
+   "output": "Same format",
+   "keywords": "reduce size compress jpg",
+   "live": true,
+   "popular": true,
+   "multiple": true,
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (10-95)",
+     "type": "number",
+     "default": "70"
+    }
+   ]
+  },
+  {
+   "slug": "resize-image",
+   "name": "Image Resizer",
+   "category": "image",
+   "description": "Resize one or many images.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp"
+   ],
+   "output": "JPG / PNG / WEBP",
+   "keywords": "dimensions width height jpg",
+   "live": true,
+   "popular": true,
+   "multiple": true,
+   "options": [
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number"
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number"
+    },
+    {
+     "name": "keep_aspect",
+     "label": "Keep aspect ratio",
+     "type": "checkbox",
+     "default": "true"
+    },
+    {
+     "name": "format",
+     "label": "Output format",
+     "type": "select",
+     "default": "original",
+     "choices": [
+      [
+       "original",
+       "Same as input"
+      ],
+      [
+       "jpg",
+       "JPG"
+      ],
+      [
+       "png",
+       "PNG"
+      ],
+      [
+       "webp",
+       "WEBP"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "rotate-image",
+   "name": "Image Rotator",
+   "category": "image",
+   "description": "Rotate a picture.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp"
+   ],
+   "output": "Same format",
+   "keywords": "turn jpg",
+   "live": true,
+   "options": [
+    {
+     "name": "angle",
+     "label": "Rotate clockwise",
+     "type": "select",
+     "default": "90",
+     "choices": [
+      [
+       "90",
+       "90°"
+      ],
+      [
+       "180",
+       "180°"
+      ],
+      [
+       "270",
+       "270°"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "flip-image",
+   "name": "Image Flipper",
+   "category": "image",
+   "description": "Mirror a picture.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp"
+   ],
+   "output": "Same format",
+   "keywords": "mirror jpg",
+   "live": true,
+   "options": [
+    {
+     "name": "direction",
+     "label": "Direction",
+     "type": "select",
+     "default": "horizontal",
+     "choices": [
+      [
+       "horizontal",
+       "Horizontal"
+      ],
+      [
+       "vertical",
+       "Vertical"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ocr-pdf",
+   "name": "OCR PDF",
+   "category": "advanced",
+   "description": "Make a scanned PDF searchable.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "scan text recognise hindi",
+   "live": true,
+   "popular": true,
+   "options": [
+    {
+     "name": "language",
+     "label": "Language",
+     "type": "select",
+     "default": "eng",
+     "choices": [
+      [
+       "eng",
+       "English"
+      ],
+      [
+       "hin",
+       "Hindi"
+      ],
+      [
+       "eng+hin",
+       "English + Hindi"
+      ]
+     ]
+    }
+   ],
+   "limitation": "Up to 50 pages. OCR results need proofreading."
+  },
+  {
+   "slug": "ocr-image",
+   "name": "OCR Image",
+   "category": "advanced",
+   "description": "Read text from a picture.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp",
+    "bmp",
+    "tif",
+    "tiff"
+   ],
+   "output": "TXT",
+   "keywords": "scan text recognise hindi jpg",
+   "live": true,
+   "options": [
+    {
+     "name": "language",
+     "label": "Language",
+     "type": "select",
+     "default": "eng",
+     "choices": [
+      [
+       "eng",
+       "English"
+      ],
+      [
+       "hin",
+       "Hindi"
+      ],
+      [
+       "eng+hin",
+       "English + Hindi"
+      ]
+     ]
+    }
+   ],
+   "limitation": "Accuracy depends on image quality."
+  },
+  {
+   "slug": "pdf-to-excel",
+   "name": "PDF to Excel",
+   "category": "pdf",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "pdf-to-powerpoint",
+   "name": "PDF to PowerPoint",
+   "category": "pdf",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "pdf-to-html",
+   "name": "PDF to HTML",
+   "category": "pdf",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "pdf-to-pdfa",
+   "name": "PDF to PDF/A",
+   "category": "pdf",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "heic-to-jpg",
+   "name": "HEIC to JPG",
+   "category": "image-convert",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "heic-to-png",
+   "name": "HEIC to PNG",
+   "category": "image-convert",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "svg-to-png",
+   "name": "SVG to PNG",
+   "category": "image-convert",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "html-to-pdf",
+   "name": "HTML to PDF",
+   "category": "to-pdf",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "qr-code-to-pdf",
+   "name": "QR Code to PDF",
+   "category": "to-pdf",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "excel-to-jpg",
+   "name": "Excel to JPG",
+   "category": "spreadsheet",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "excel-to-html",
+   "name": "Excel to HTML",
+   "category": "spreadsheet",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "word-to-jpg",
+   "name": "Word to JPG",
+   "category": "spreadsheet",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "word-to-txt",
+   "name": "Word to TXT",
+   "category": "spreadsheet",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "docx-to-html",
+   "name": "DOCX to HTML",
+   "category": "spreadsheet",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "powerpoint-to-images",
+   "name": "PowerPoint to Images",
+   "category": "spreadsheet",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "crop-pdf",
+   "name": "Crop PDF",
+   "category": "organize",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "add-pdf-pages",
+   "name": "Add PDF Pages",
+   "category": "organize",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "duplicate-pdf-pages",
+   "name": "Duplicate PDF Pages",
+   "category": "organize",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "remove-blank-pages",
+   "name": "Remove Blank Pages",
+   "category": "organize",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "visual-page-organizer",
+   "name": "Visual Page Organizer",
+   "category": "organize",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "add-text-to-pdf",
+   "name": "Add Text to PDF",
+   "category": "edit",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "add-image-to-pdf",
+   "name": "Add Image to PDF",
+   "category": "edit",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "add-page-numbers",
+   "name": "Add Page Numbers",
+   "category": "edit",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "add-watermark",
+   "name": "Add Watermark",
+   "category": "edit",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "remove-watermark",
+   "name": "Remove Watermark",
+   "category": "edit",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "add-header-and-footer",
+   "name": "Add Header and Footer",
+   "category": "edit",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "annotate-pdf",
+   "name": "Annotate PDF",
+   "category": "edit",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "highlight-pdf-text",
+   "name": "Highlight PDF Text",
+   "category": "edit",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "resize-pdf-page",
+   "name": "Resize PDF Page",
+   "category": "optimize",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "a4-to-a3",
+   "name": "A4 to A3",
+   "category": "optimize",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "a3-to-a4",
+   "name": "A3 to A4",
+   "category": "optimize",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "grayscale-pdf",
+   "name": "Grayscale PDF",
+   "category": "optimize",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "sign-pdf",
+   "name": "Sign PDF",
+   "category": "security",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "redact-pdf",
+   "name": "Redact PDF",
+   "category": "security",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "pdf-metadata-editor",
+   "name": "PDF Metadata Editor",
+   "category": "security",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "image-cropper",
+   "name": "Image Cropper",
+   "category": "image",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "image-background-color",
+   "name": "Image Background Color",
+   "category": "image",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "image-dpi-changer",
+   "name": "Image DPI Changer",
+   "category": "image",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "image-to-base64",
+   "name": "Image to Base64",
+   "category": "image",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "base64-to-image",
+   "name": "Base64 to Image",
+   "category": "image",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "image-metadata-viewer",
+   "name": "Image Metadata Viewer",
+   "category": "image",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "extract-images-from-pdf",
+   "name": "Extract Images from PDF",
+   "category": "advanced",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "compare-pdfs",
+   "name": "Compare PDFs",
+   "category": "advanced",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "repair-pdf",
+   "name": "Repair PDF",
+   "category": "advanced",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "qr-code-generator",
+   "name": "QR Code Generator",
+   "category": "advanced",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  },
+  {
+   "slug": "document-metadata-viewer",
+   "name": "Document Metadata Viewer",
+   "category": "advanced",
+   "description": "Planned for a later phase.",
+   "accept": [],
+   "output": "",
+   "keywords": "",
+   "live": false
+  }
+ ]
+}

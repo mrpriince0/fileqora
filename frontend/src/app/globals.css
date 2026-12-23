@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #4338ca;
+  --color-violet: #7c3aed;
+  --color-navy: #111a3a;
+  --color-soft: #60a5fa;
+}
+
+body { @apply bg-slate-50 text-navy antialiased dark:bg-slate-950 dark:text-slate-100; }
+.card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 font-semibold text-white transition hover:bg-violet disabled:cursor-not-allowed disabled:opacity-50; }
+.field { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-900; }
+.wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+.prose-page h2 { @apply mt-8 mb-2 text-xl font-bold; }
+.prose-page p { @apply mb-3 text-slate-600 dark:text-slate-300; }
