@@ -308,3 +308,17 @@ def test_documents_to_one_pdf(run):
     _, data = run("documents-to-one-pdf", [("a.jpg", noisy), PDF], '{"max_kb":600}')
     assert pages(data) == 4 and len(data) <= 600 * 1024
     assert "Raise the KB" in run("documents-to-one-pdf", [("a.jpg", noisy)] * 2, '{"max_kb":50}', expect="failed")
+
+
+@pytest.mark.parametrize("unit,width,height,dpi,size", [
+    ("cm", 3.5, 4.5, 200, (276, 354)), ("mm", 35, 45, 200, (276, 354)), ("inch", 2, 1, 100, (200, 100)),
+])
+def test_photo_resizer_units(run, unit, width, height, dpi, size):
+    options = json.dumps({"unit": unit, "width": width, "height": height, "dpi": dpi, "max_kb": 200})
+    assert image_of(run("photo-signature-resizer", [("p.jpg", make_image())], options)[1]).size == size
+
+
+def test_photo_resizer_rejects_bad_unit_size(run):
+    source = [("p.jpg", make_image())]
+    assert "between 20 and 4000" in run("photo-signature-resizer", source, '{"unit":"inch","width":200}', expect="failed")
+    run("photo-signature-resizer", source, '{"unit":"feet"}', expect="failed")

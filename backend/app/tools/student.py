@@ -44,12 +44,30 @@ def _pad(data: bytes, minimum: int) -> bytes:
     return b"".join(parts) + data[2:]
 
 
+PER_INCH = {"cm": 2.54, "mm": 25.4, "inch": 1.0}
+
+
+def _pixels(options: dict, key: str, default: int, unit: str, dpi: int) -> int:
+    """Width or height in px, cm, mm or inch -> pixels at the chosen DPI."""
+    try:
+        value = float(options.get(key) or default)
+        pixels = round(value if unit == "px" else value / PER_INCH[unit] * dpi)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ToolError(f"'{key}' must be a number.") from exc
+    except KeyError as exc:
+        raise ToolError("Unknown unit.") from exc
+    if not 20 <= pixels <= 4000:
+        raise ToolError(f"'{key}' works out to {pixels} px. It must be between 20 and 4000 px.")
+    return pixels
+
+
 def photo_resizer(inputs, out, options):
-    width = int_option(options, "width", 200, 20, 4000)
-    height = int_option(options, "height", 230, 20, 4000)
+    dpi = int_option(options, "dpi", 200, 50, 600)
+    unit = str(options.get("unit") or "px")
+    width = _pixels(options, "width", 200, unit, dpi)
+    height = _pixels(options, "height", 230, unit, dpi)
     max_kb = int_option(options, "max_kb", 50, 5, 5000)
     min_kb = int_option(options, "min_kb", 0, 0, 5000)
-    dpi = int_option(options, "dpi", 200, 50, 600)
     if min_kb >= max_kb:
         raise ToolError("Minimum KB must be smaller than maximum KB.")
     image = load(inputs[0])
@@ -71,10 +89,10 @@ def photo_resizer(inputs, out, options):
     else:
         result = ImageOps.fit(flat, (width, height), Image.Resampling.LANCZOS)
     data, _ = _best_jpeg(result, max_kb * KB, dpi)
-    note = None
+    note = f"Image size: {width} x {height} px at {dpi} DPI."
     if len(data) < min_kb * KB:
         data = _pad(data, min_kb * KB)
-        note = "The file was padded to reach the minimum size. The picture itself is unchanged."
+        note += " The file was padded to reach the minimum size; the picture is unchanged."
     target = out / f"{inputs[0].stem}-{width}x{height}.jpg"
     target.write_bytes(data)
     return Result(target, note)

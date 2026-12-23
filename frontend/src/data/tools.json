@@ -50,7 +50,7 @@
    "slug": "photo-signature-resizer",
    "name": "Photo & Signature Resizer",
    "category": "students",
-   "description": "Make a photo or signature the exact pixel size and KB that an online form asks for.",
+   "description": "Make a photo or signature the exact size (px, cm, mm or inch) and KB that an online form asks for.",
    "accept": [
     "jpg",
     "jpeg",
@@ -84,6 +84,10 @@
        "Signature 140 × 60 px, 10-20 KB"
       ],
       [
+       "passport",
+       "Passport size 3.5 × 4.5 cm"
+      ],
+      [
        "custom",
        "Custom"
       ]
@@ -93,13 +97,22 @@
        "width": "200",
        "height": "230",
        "min_kb": "20",
-       "max_kb": "50"
+       "max_kb": "50",
+       "unit": "px"
       },
       "sign": {
        "width": "140",
        "height": "60",
        "min_kb": "10",
-       "max_kb": "20"
+       "max_kb": "20",
+       "unit": "px"
+      },
+      "passport": {
+       "unit": "cm",
+       "width": "3.5",
+       "height": "4.5",
+       "min_kb": "0",
+       "max_kb": "200"
       }
      }
     },
@@ -120,14 +133,42 @@
      ]
     },
     {
+     "name": "unit",
+     "label": "Unit",
+     "type": "select",
+     "default": "px",
+     "converts": [
+      "width",
+      "height"
+     ],
+     "choices": [
+      [
+       "px",
+       "Pixels (px)"
+      ],
+      [
+       "cm",
+       "Centimetres (cm)"
+      ],
+      [
+       "mm",
+       "Millimetres (mm)"
+      ],
+      [
+       "inch",
+       "Inches"
+      ]
+     ]
+    },
+    {
      "name": "width",
-     "label": "Width (px)",
+     "label": "Width",
      "type": "number",
      "default": "200"
     },
     {
      "name": "height",
-     "label": "Height (px)",
+     "label": "Height",
      "type": "number",
      "default": "230"
     },
