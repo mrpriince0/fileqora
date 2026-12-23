@@ -10,3 +10,4 @@ img2pdf>=0.5,<1
 openpyxl>=3.1,<4
 pdf2docx>=0.5.8,<1
 cryptography>=43
+reportlab>=4,<6

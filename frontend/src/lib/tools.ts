@@ -7,7 +7,7 @@ export type Option = {
 export type Tool = {
   slug: string; name: string; category: string; description: string; accept: string[]; output: string;
   keywords: string; live: boolean; popular?: boolean; multiple?: boolean; min?: number;
-  limitation?: string; options?: Option[];
+  limitation?: string; options?: Option[]; organizer?: boolean;
 };
 
 export const tools = data.tools as unknown as Tool[];

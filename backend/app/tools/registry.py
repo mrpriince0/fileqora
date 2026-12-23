@@ -1,5 +1,5 @@
 """slug -> handler. To add a tool: write a function, register it here, add it to tools.json."""
-from . import image, ocr, office, pdf
+from . import edit, image, ocr, office, pdf
 from .common import Tool
 
 PDF = ("pdf",)
@@ -16,6 +16,9 @@ HANDLERS: dict[str, Tool] = {
     "delete-pdf-pages": Tool(pdf.delete_pages, PDF),
     "reorder-pdf-pages": Tool(pdf.reorder_pages, PDF),
     "rotate-pdf": Tool(pdf.rotate, PDF),
+    "add-watermark": Tool(edit.watermark, PDF),
+    "add-page-numbers": Tool(edit.page_numbers, PDF),
+    "organize-pdf": Tool(edit.organize, PDF),
     "compress-pdf": Tool(pdf.compress, PDF),
     "protect-pdf": Tool(pdf.protect, PDF),
     "unlock-pdf": Tool(pdf.unlock, PDF),

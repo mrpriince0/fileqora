@@ -214,3 +214,36 @@ def test_catalogue_matches_handlers():
     if catalogue.exists():
         live = {t["slug"] for t in json.loads(catalogue.read_text())["tools"] if t.get("live")}
         assert live == set(HANDLERS)
+
+
+def test_watermark(run):
+    _, data = run("add-watermark", [PDF], '{"text":"SECRET","pages":"2"}')
+    out = [p.extract_text() for p in PdfReader(io.BytesIO(data)).pages]
+    assert ["SECRET" in t for t in out] == [False, True, False] and "page 2" in out[1]
+    assert "Western" in run("add-watermark", [PDF], '{"text":"नमस्ते"}', expect="failed")
+
+
+def test_page_numbers(run):
+    _, data = run("add-page-numbers", [PDF], '{"style":"n-of-total","start":5}')
+    out = [p.extract_text() for p in PdfReader(io.BytesIO(data)).pages]
+    assert "5 / 7" in out[0] and "7 / 7" in out[2]
+
+
+def test_page_numbers_on_rotated_page_land_at_visible_bottom(run):
+    import pypdfium2 as pdfium
+
+    writer = PdfWriter()
+    writer.add_blank_page(400, 600).rotate(90)
+    _, data = run("add-page-numbers", [("r.pdf", dump(writer.write))], '{"size":36}')
+    image = pdfium.PdfDocument(data)[0].render(scale=1).to_pil().convert("L")
+    assert image.size == (600, 400)
+    left, top, right, bottom = image.point(lambda v: 255 if v < 128 else 0).getbbox()
+    assert top > 330 and 270 < (left + right) / 2 < 330
+
+
+def test_organize(run):
+    _, data = run("organize-pdf", [PDF], '{"order":"3,1r90,3"}')
+    out = PdfReader(io.BytesIO(data)).pages
+    assert [p.extract_text().strip()[-1] for p in out] == ["3", "1", "3"]
+    assert [p.rotation for p in out] == [0, 90, 0]
+    run("organize-pdf", [PDF], '{"order":"9"}', expect="failed")

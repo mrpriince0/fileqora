@@ -9,6 +9,8 @@
 | img2pdf | LGPL-3.0 | |
 | **PyMuPDF (required by pdf2docx)** | **AGPL-3.0 or paid Artifex licence** | See below |
 | Next.js, React, Tailwind | MIT | |
+| pdf.js (pdfjs-dist) | Apache-2.0 | page thumbnails |
+| ReportLab (open-source toolkit) | BSD | watermark, page numbers |
 | Lucide | ISC | |
 
 **Important:** only "PDF to Word" needs PyMuPDF. AGPL obliges a network service to offer its source

@@ -1,11 +1,12 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CheckCircle2, Download, Loader2, ShieldCheck, TriangleAlert } from "lucide-react";
 import { deleteJob, downloadUrl, formatBytes, jobStatus, MAX_MB, upload, type JobRef, type JobStatus } from "@/lib/api";
 import { clearPendingFiles, takePendingFiles } from "@/lib/handoff";
 import type { Tool } from "@/lib/tools";
 import Dropzone from "./Dropzone";
 import FileList from "./FileList";
+import PageOrganizer from "./PageOrganizer";
 import OptionsForm, { type Values } from "./OptionsForm";
 
 type Phase =
@@ -39,7 +40,8 @@ export default function ToolRunner({ tool }: { tool: Tool }) {
   }, [tool]);
 
   const missing = (tool.options ?? []).find((o) => o.required && !values[o.name]);
-  const ready = files.length >= (tool.min ?? 1) && !missing;
+  const ready = files.length >= (tool.min ?? 1) && !missing && (!tool.organizer || !!values.order);
+  const setOrder = useCallback((order: string) => setValues((v) => ({ ...v, order })), []);
 
   async function process() {
     setError("");
@@ -70,9 +72,10 @@ export default function ToolRunner({ tool }: { tool: Tool }) {
         <Dropzone accept={tool.accept} multiple={tool.multiple} onFiles={add}
           hint={`Supported: ${tool.accept.join(", ").toUpperCase()} · Max ${MAX_MB} MB per file`} />
         {files.length > 0 && <FileList files={files} onChange={setFiles} />}
+        {tool.organizer && files[0] && <PageOrganizer file={files[0]} onChange={setOrder} />}
         {files.length > 0 && tool.options && <OptionsForm options={tool.options} values={values} onChange={setValues} />}
         <button className="btn w-full" disabled={!ready} onClick={process}>Process with {tool.name}</button>
-        {files.length > 0 && !ready && <p className="text-sm text-slate-500">{missing ? `Fill in: ${missing.label}` : `Add at least ${tool.min} files.`}</p>}
+        {files.length > 0 && !ready && (missing || files.length < (tool.min ?? 1)) && <p className="text-sm text-slate-500">{missing ? `Fill in: ${missing.label}` : `Add at least ${tool.min} files.`}</p>}
       </>}
 
       {busy && (

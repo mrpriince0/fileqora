@@ -3,4 +3,3 @@ pytest
 httpx
 python-docx
 python-pptx
-reportlab

@@ -41,6 +41,9 @@
 | Image Flipper | /api/v1/tools/flip-image | Pillow | - |
 | OCR PDF | /api/v1/tools/ocr-pdf | Tesseract + PDFium + pypdf | Up to 50 pages. OCR results need proofreading. |
 | OCR Image | /api/v1/tools/ocr-image | Tesseract + Pillow | Accuracy depends on image quality. |
+| Add Watermark | /api/v1/tools/add-watermark | ReportLab + pypdf | Latin text only |
+| Add Page Numbers | /api/v1/tools/add-page-numbers | ReportLab + pypdf | - |
+| Organize PDF (thumbnails) | /api/v1/tools/organize-pdf | pdf.js (browser) + pypdf | Up to 300 pages |
 
 ## Not built yet (shown as 'Coming soon', no working button)
 
@@ -61,13 +64,9 @@
 - [ ] PowerPoint to Images
 - [ ] Crop PDF
 - [ ] Add PDF Pages
-- [ ] Duplicate PDF Pages
 - [ ] Remove Blank Pages
-- [ ] Visual Page Organizer
 - [ ] Add Text to PDF
 - [ ] Add Image to PDF
-- [ ] Add Page Numbers
-- [ ] Add Watermark
 - [ ] Remove Watermark
 - [ ] Add Header and Footer
 - [ ] Annotate PDF
@@ -97,7 +96,7 @@
 - [x] Per-tool SEO pages, sitemap, robots, structured data
 - [x] Docker files (not yet built/run)
 - [ ] Admin dashboard
-- [ ] Visual thumbnail page organiser
+- [x] Visual thumbnail page organiser
 - [ ] Redis queue (only needed for multiple servers)
 - [ ] Social preview (Open Graph) image
 - [ ] Frontend unit tests

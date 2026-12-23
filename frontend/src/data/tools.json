@@ -1019,16 +1019,6 @@
    "live": false
   },
   {
-   "slug": "duplicate-pdf-pages",
-   "name": "Duplicate PDF Pages",
-   "category": "organize",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
-  },
-  {
    "slug": "remove-blank-pages",
    "name": "Remove Blank Pages",
    "category": "organize",
@@ -1039,14 +1029,18 @@
    "live": false
   },
   {
-   "slug": "visual-page-organizer",
-   "name": "Visual Page Organizer",
+   "slug": "organize-pdf",
+   "name": "Organize PDF",
    "category": "organize",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "description": "See every page, then drag to reorder, rotate, duplicate or delete.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "visual thumbnail reorder rotate duplicate delete pages arrange",
+   "live": true,
+   "popular": true,
+   "organizer": true
   },
   {
    "slug": "add-text-to-pdf",
@@ -1072,21 +1066,160 @@
    "slug": "add-page-numbers",
    "name": "Add Page Numbers",
    "category": "edit",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "description": "Number the pages of a PDF.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "pagination footer header",
+   "live": true,
+   "options": [
+    {
+     "name": "position",
+     "label": "Position",
+     "type": "select",
+     "default": "bottom-center",
+     "choices": [
+      [
+       "bottom-left",
+       "Bottom left"
+      ],
+      [
+       "bottom-center",
+       "Bottom center"
+      ],
+      [
+       "bottom-right",
+       "Bottom right"
+      ],
+      [
+       "top-left",
+       "Top left"
+      ],
+      [
+       "top-center",
+       "Top center"
+      ],
+      [
+       "top-right",
+       "Top right"
+      ]
+     ]
+    },
+    {
+     "name": "style",
+     "label": "Style",
+     "type": "select",
+     "default": "n",
+     "choices": [
+      [
+       "n",
+       "1"
+      ],
+      [
+       "page-n",
+       "Page 1"
+      ],
+      [
+       "n-of-total",
+       "1 / 10"
+      ]
+     ]
+    },
+    {
+     "name": "start",
+     "label": "Start from",
+     "type": "number",
+     "default": "1"
+    },
+    {
+     "name": "size",
+     "label": "Font size (6-36)",
+     "type": "number",
+     "default": "11"
+    },
+    {
+     "name": "pages",
+     "label": "Pages (blank = all)",
+     "type": "text",
+     "placeholder": "1-3,5"
+    }
+   ]
   },
   {
    "slug": "add-watermark",
    "name": "Add Watermark",
    "category": "edit",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "description": "Stamp text across your PDF pages.",
+   "accept": [
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "stamp text confidential",
+   "live": true,
+   "popular": false,
+   "limitation": "English and Western European text only. A watermark discourages copying but can be removed with PDF editors.",
+   "options": [
+    {
+     "name": "text",
+     "label": "Watermark text",
+     "type": "text",
+     "placeholder": "CONFIDENTIAL",
+     "required": true
+    },
+    {
+     "name": "layout",
+     "label": "Layout",
+     "type": "select",
+     "default": "diagonal",
+     "choices": [
+      [
+       "diagonal",
+       "Diagonal"
+      ],
+      [
+       "horizontal",
+       "Horizontal"
+      ]
+     ]
+    },
+    {
+     "name": "color",
+     "label": "Colour",
+     "type": "select",
+     "default": "grey",
+     "choices": [
+      [
+       "grey",
+       "Grey"
+      ],
+      [
+       "red",
+       "Red"
+      ],
+      [
+       "blue",
+       "Blue"
+      ],
+      [
+       "black",
+       "Black"
+      ]
+     ]
+    },
+    {
+     "name": "opacity",
+     "label": "Opacity % (5-100)",
+     "type": "number",
+     "default": "25"
+    },
+    {
+     "name": "pages",
+     "label": "Pages (blank = all)",
+     "type": "text",
+     "placeholder": "1-3,5"
+    }
+   ]
   },
   {
    "slug": "remove-watermark",
