@@ -6,7 +6,7 @@ import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
-  ["Home", "/"], ["All Tools", "/all-tools"], ["PDF Tools", "/all-tools?category=pdf"],
+  ["Home", "/"], ["All Tools", "/all-tools"], ["Student Tools", "/all-tools?category=students"], ["PDF Tools", "/all-tools?category=pdf"],
   ["Image Tools", "/all-tools?category=image"], ["Document Tools", "/all-tools?category=to-pdf"],
   ["About", "/about"], ["Contact", "/contact"],
 ];

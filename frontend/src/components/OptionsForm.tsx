@@ -6,7 +6,11 @@ export default function OptionsForm({ options, values, onChange }: { options: Op
   return (
     <div className="card grid gap-4 p-5 sm:grid-cols-2">
       {options.map((o) => {
-        const set = (value: string) => onChange({ ...values, [o.name]: value });
+        // A preset fills other fields; editing one of those fields switches the preset to "custom".
+        const set = (value: string) => {
+          const preset = options.find((p) => p.sets && Object.values(p.sets).some((fields) => o.name in fields));
+          onChange({ ...values, ...o.sets?.[value], ...(preset && { [preset.name]: "custom" }), [o.name]: value });
+        };
         if (o.type === "checkbox") {
           return (
             <label key={o.name} className="flex items-center gap-2 font-medium">

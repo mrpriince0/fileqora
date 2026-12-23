@@ -288,3 +288,23 @@ def test_qr_code(client, run):
     assert decoded == "https://example.com/fileqora"
     assert run("qr-code-generator", [], '{"text":"x","format":"pdf"}')[1].startswith(b"%PDF")
     assert b"<svg" in run("qr-code-generator", [], '{"text":"x","format":"svg"}')[1]
+
+
+def test_photo_resizer_hits_size_window(run):
+    noisy = dump(lambda b: Image.effect_noise((900, 1100), 70).convert("RGB").save(b, "JPEG", quality=95))
+    _, data = run("photo-signature-resizer", [("p.jpg", noisy)],
+                  '{"width":200,"height":230,"min_kb":20,"max_kb":50}')
+    assert image_of(data).size == (200, 230) and 20 * 1024 <= len(data) <= 50 * 1024
+
+
+def test_photo_resizer_pads_small_files(run):
+    _, data = run("photo-signature-resizer", [("s.png", make_image("PNG"))],
+                  '{"width":140,"height":60,"min_kb":10,"max_kb":20,"fit":"pad","x":0,"y":0,"w":50,"h":50}')
+    assert image_of(data).size == (140, 60) and 10 * 1024 <= len(data) <= 20 * 1024
+
+
+def test_documents_to_one_pdf(run):
+    noisy = dump(lambda b: Image.effect_noise((1600, 2200), 50).convert("RGB").save(b, "JPEG", quality=95))
+    _, data = run("documents-to-one-pdf", [("a.jpg", noisy), PDF], '{"max_kb":600}')
+    assert pages(data) == 4 and len(data) <= 600 * 1024
+    assert "Raise the KB" in run("documents-to-one-pdf", [("a.jpg", noisy)] * 2, '{"max_kb":50}', expect="failed")

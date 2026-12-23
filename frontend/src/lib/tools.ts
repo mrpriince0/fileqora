@@ -3,6 +3,7 @@ import data from "@/data/tools.json";
 export type Option = {
   name: string; label: string; type: string; default?: string; placeholder?: string;
   required?: boolean; choices?: string[][];
+  sets?: Record<string, Record<string, string>>;
 };
 export type Tool = {
   slug: string; name: string; category: string; description: string; accept: string[]; output: string;

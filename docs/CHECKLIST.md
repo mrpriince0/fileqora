@@ -53,6 +53,8 @@
 | Image to Base64 | /api/v1/tools/image-to-base64 | Python base64 | 10 MB limit |
 | Base64 to Image | /api/v1/tools/base64-to-image | Pillow | Input is a .txt file |
 | QR Code Generator | /api/v1/tools/qr-code-generator | segno | PNG, SVG or PDF |
+| Photo & Signature Resizer | /api/v1/tools/photo-signature-resizer | Pillow | JPG output |
+| Documents to One PDF | /api/v1/tools/documents-to-one-pdf | PDFium + Pillow + img2pdf | 20 pages; text not selectable |
 
 ## Not built yet (shown as 'Coming soon', no working button)
 

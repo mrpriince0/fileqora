@@ -1,6 +1,10 @@
 {
  "categories": [
   [
+   "students",
+   "Students & Forms"
+  ],
+  [
    "pdf",
    "PDF Conversion"
   ],
@@ -42,6 +46,143 @@
   ]
  ],
  "tools": [
+  {
+   "slug": "photo-signature-resizer",
+   "name": "Photo & Signature Resizer",
+   "category": "students",
+   "description": "Make a photo or signature the exact pixel size and KB that an online form asks for.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp",
+    "bmp",
+    "tif",
+    "tiff",
+    "heic",
+    "heif"
+   ],
+   "output": "JPG",
+   "keywords": "exam form passport photo signature kb resize compress 20kb 50kb application government job",
+   "live": true,
+   "popular": true,
+   "cropper": true,
+   "limitation": "Presets are only common examples. Always check the size in your form's official notification.",
+   "options": [
+    {
+     "name": "preset",
+     "label": "Preset",
+     "type": "select",
+     "default": "photo",
+     "choices": [
+      [
+       "photo",
+       "Photo 200 × 230 px, 20-50 KB"
+      ],
+      [
+       "sign",
+       "Signature 140 × 60 px, 10-20 KB"
+      ],
+      [
+       "custom",
+       "Custom"
+      ]
+     ],
+     "sets": {
+      "photo": {
+       "width": "200",
+       "height": "230",
+       "min_kb": "20",
+       "max_kb": "50"
+      },
+      "sign": {
+       "width": "140",
+       "height": "60",
+       "min_kb": "10",
+       "max_kb": "20"
+      }
+     }
+    },
+    {
+     "name": "fit",
+     "label": "If the shape differs",
+     "type": "select",
+     "default": "fill",
+     "choices": [
+      [
+       "fill",
+       "Crop to fill"
+      ],
+      [
+       "pad",
+       "Add white border"
+      ]
+     ]
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "default": "200"
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "default": "230"
+    },
+    {
+     "name": "min_kb",
+     "label": "Minimum KB (0 = none)",
+     "type": "number",
+     "default": "20"
+    },
+    {
+     "name": "max_kb",
+     "label": "Maximum KB",
+     "type": "number",
+     "default": "50"
+    },
+    {
+     "name": "dpi",
+     "label": "DPI",
+     "type": "number",
+     "default": "200"
+    }
+   ]
+  },
+  {
+   "slug": "documents-to-one-pdf",
+   "name": "Documents to One PDF",
+   "category": "students",
+   "description": "Join marksheets, ID scans and photos into one A4 PDF under the size you choose.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp",
+    "bmp",
+    "tif",
+    "tiff",
+    "heic",
+    "heif",
+    "pdf"
+   ],
+   "output": "PDF",
+   "keywords": "marksheet certificate merge compress under 500kb upload form admission scholarship",
+   "live": true,
+   "popular": true,
+   "multiple": true,
+   "limitation": "Up to 20 pages. Pages are saved as images.",
+   "options": [
+    {
+     "name": "max_kb",
+     "label": "Maximum PDF size (KB)",
+     "type": "number",
+     "default": "500"
+    }
+   ]
+  },
   {
    "slug": "pdf-to-jpg",
    "name": "PDF to JPG",

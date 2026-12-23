@@ -3,7 +3,7 @@ import { FileText, Image as ImageIcon, Lock, ScanText, Layers, Table } from "luc
 import type { Tool } from "@/lib/tools";
 
 const icons: Record<string, typeof FileText> = {
-  image: ImageIcon, "image-convert": ImageIcon, security: Lock, advanced: ScanText, organize: Layers, spreadsheet: Table,
+  students: ImageIcon, image: ImageIcon, "image-convert": ImageIcon, security: Lock, advanced: ScanText, organize: Layers, spreadsheet: Table,
 };
 
 export default function ToolCard({ tool }: { tool: Tool }) {

@@ -1,5 +1,5 @@
 """slug -> handler. To add a tool: write a function, register it here, add it to tools.json."""
-from . import edit, extras, image, ocr, office, pdf
+from . import edit, extras, image, ocr, office, pdf, student
 from .common import Tool
 
 PDF = ("pdf",)
@@ -53,6 +53,8 @@ HANDLERS: dict[str, Tool] = {
     "image-to-base64": Tool(extras.to_base64, image.INPUTS),
     "base64-to-image": Tool(extras.from_base64, ("txt",)),
     "qr-code-generator": Tool(extras.qr_code, (), min_files=0, max_files=0),
+    "photo-signature-resizer": Tool(student.photo_resizer, RASTER + ("heic",)),
+    "documents-to-one-pdf": Tool(student.documents_to_pdf, RASTER + ("heic", "pdf"), max_files=20),
     "ocr-image": Tool(ocr.ocr_image, RASTER),
     "ocr-pdf": Tool(ocr.ocr_pdf, PDF),
 }
