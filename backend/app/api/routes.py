@@ -14,7 +14,7 @@ from ..tools.registry import HANDLERS
 router = APIRouter(prefix="/api/v1")
 
 
-@router.get("/health")
+@router.api_route("/health", methods=["GET", "HEAD"])
 def health():
     return {"status": "ok"}
 
