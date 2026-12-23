@@ -3,6 +3,7 @@ import Faq from "@/components/Faq";
 import HeroUpload from "@/components/HeroUpload";
 import ToolCard from "@/components/ToolCard";
 import ToolDirectory from "@/components/ToolDirectory";
+import { MAX_MB } from "@/lib/api";
 import { popularTools } from "@/lib/tools";
 
 const why = [
@@ -53,7 +54,7 @@ export default function Home() {
         ["Is an account required?", "No. All available tools work without registration."],
         ["When are my files deleted?", "Uploads are removed when processing ends. Results are removed after about one hour, or immediately if you choose delete."],
         ["Is it end-to-end encrypted?", "No. The server has to read your file to convert it. Use HTTPS in production to protect files in transit."],
-        ["What is the file size limit?", "50 MB per file by default."],
+        ["What is the file size limit?", `${MAX_MB} MB per file.`],
       ]} />
     </div>
   );

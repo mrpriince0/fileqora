@@ -12,4 +12,5 @@ RUN useradd --create-home fileqora
 USER fileqora
 EXPOSE 8000
 # One worker on purpose: job state lives in memory.
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+# Hosts such as Render pass the port in $PORT.
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --no-access-log"]

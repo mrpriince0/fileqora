@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Faq from "@/components/Faq";
 import ToolCard from "@/components/ToolCard";
 import ToolRunner from "@/components/ToolRunner";
+import { MAX_MB } from "@/lib/api";
 import { SITE_URL } from "@/lib/site";
 import { getTool, liveTools } from "@/lib/tools";
 
@@ -41,7 +42,7 @@ export default async function ToolPage({ params }: Props) {
         <ToolRunner key={tool.slug} tool={tool} />
         <Faq items={[
           [`How do I use ${tool.name}?`, tool.accept.length ? "Add your file, adjust the settings if any, press Process, then download the result." : "Fill in the fields, press Process, then download the result."],
-          ["Which files are supported?", tool.accept.length ? `${tool.accept.join(", ").toUpperCase()}, up to 50 MB each by default.` : "No upload is needed for this tool."],
+          ["Which files are supported?", tool.accept.length ? `${tool.accept.join(", ").toUpperCase()}, up to ${MAX_MB} MB each.` : "No upload is needed for this tool."],
           ["Are my files stored?", "No permanent storage. Uploads are removed after processing and results after about an hour."],
         ]} />
       </div>
