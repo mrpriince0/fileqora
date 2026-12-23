@@ -35,7 +35,7 @@ def _safe_stem(filename: str) -> str:
 
 
 @router.post("/tools/{slug}", status_code=202)
-async def run_tool(request: Request, slug: str, files: list[UploadFile] = File(...), options: str = Form("{}")):
+async def run_tool(request: Request, slug: str, files: list[UploadFile] = File(default=[]), options: str = Form("{}")):
     state = request.app.state
     settings = state.settings
     client = request.client.host if request.client else "unknown"

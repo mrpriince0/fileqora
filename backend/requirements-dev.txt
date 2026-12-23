@@ -1,5 +1,6 @@
 -r requirements.txt
 pytest
 httpx
+pillow-heif
 python-docx
 python-pptx

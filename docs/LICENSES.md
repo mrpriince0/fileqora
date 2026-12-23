@@ -9,6 +9,8 @@
 | img2pdf | LGPL-3.0 | |
 | **PyMuPDF (required by pdf2docx)** | **AGPL-3.0 or paid Artifex licence** | See below |
 | Next.js, React, Tailwind | MIT | |
+| pi-heif (uses libheif / libde265) | BSD-3 wrapper, LGPL libraries | decode only; HEVC may carry patent fees commercially |
+| segno | BSD | QR codes |
 | pdf.js (pdfjs-dist) | Apache-2.0 | page thumbnails |
 | ReportLab (open-source toolkit) | BSD | watermark, page numbers |
 | Lucide | ISC | |

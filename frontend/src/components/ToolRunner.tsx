@@ -4,6 +4,7 @@ import { CheckCircle2, Download, Loader2, ShieldCheck, TriangleAlert } from "luc
 import { deleteJob, downloadUrl, formatBytes, jobStatus, MAX_MB, upload, type JobRef, type JobStatus } from "@/lib/api";
 import { clearPendingFiles, takePendingFiles } from "@/lib/handoff";
 import type { Tool } from "@/lib/tools";
+import CropBox from "./CropBox";
 import Dropzone from "./Dropzone";
 import FileList from "./FileList";
 import PageOrganizer from "./PageOrganizer";
@@ -40,8 +41,10 @@ export default function ToolRunner({ tool }: { tool: Tool }) {
   }, [tool]);
 
   const missing = (tool.options ?? []).find((o) => o.required && !values[o.name]);
-  const ready = files.length >= (tool.min ?? 1) && !missing && (!tool.organizer || !!values.order);
+  const needsFiles = tool.accept.length > 0;
+  const ready = files.length >= (tool.min ?? 1) && !missing && (!tool.organizer || !!values.order) && (!tool.cropper || !!values.w);
   const setOrder = useCallback((order: string) => setValues((v) => ({ ...v, order })), []);
+  const setCrop = useCallback((area: Values) => setValues((v) => ({ ...v, ...area })), []);
 
   async function process() {
     setError("");
@@ -69,13 +72,14 @@ export default function ToolRunner({ tool }: { tool: Tool }) {
   return (
     <div className="space-y-4">
       {phase.name === "idle" && <>
-        <Dropzone accept={tool.accept} multiple={tool.multiple} onFiles={add}
-          hint={`Supported: ${tool.accept.join(", ").toUpperCase()} · Max ${MAX_MB} MB per file`} />
+        {needsFiles && <Dropzone accept={tool.accept} multiple={tool.multiple} onFiles={add}
+          hint={`Supported: ${tool.accept.join(", ").toUpperCase()} · Max ${MAX_MB} MB per file`} />}
         {files.length > 0 && <FileList files={files} onChange={setFiles} />}
         {tool.organizer && files[0] && <PageOrganizer file={files[0]} onChange={setOrder} />}
-        {files.length > 0 && tool.options && <OptionsForm options={tool.options} values={values} onChange={setValues} />}
+        {tool.cropper && files[0] && <CropBox file={files[0]} onChange={setCrop} />}
+        {(files.length > 0 || !needsFiles) && tool.options && <OptionsForm options={tool.options} values={values} onChange={setValues} />}
         <button className="btn w-full" disabled={!ready} onClick={process}>Process with {tool.name}</button>
-        {files.length > 0 && !ready && (missing || files.length < (tool.min ?? 1)) && <p className="text-sm text-slate-500">{missing ? `Fill in: ${missing.label}` : `Add at least ${tool.min} files.`}</p>}
+        {(files.length > 0 || !needsFiles) && !ready && (missing || files.length < (tool.min ?? 1)) && <p className="text-sm text-slate-500">{missing ? `Fill in: ${missing.label}` : `Add at least ${tool.min} files.`}</p>}
       </>}
 
       {busy && (
@@ -91,12 +95,12 @@ export default function ToolRunner({ tool }: { tool: Tool }) {
           <CheckCircle2 className="mx-auto size-10 text-emerald-600" />
           <p className="mt-2 text-lg font-bold">Your file is ready</p>
           <p className="break-all text-sm text-slate-500">{phase.result.filename}</p>
-          <p className="mt-1 text-sm">Original: {formatBytes(phase.result.input_bytes)} → Output: {formatBytes(phase.result.output_bytes ?? 0)}</p>
+          {needsFiles && <p className="mt-1 text-sm">Original: {formatBytes(phase.result.input_bytes)} → Output: {formatBytes(phase.result.output_bytes ?? 0)}</p>}
           {phase.result.note && <p className="mt-2 text-sm text-amber-700 dark:text-amber-400">{phase.result.note}</p>}
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <a className="btn" href={downloadUrl(phase.job)}><Download className="size-5" /> Download result</a>
             <button className="rounded-xl border border-slate-300 px-5 py-3 font-semibold dark:border-slate-700"
-              onClick={() => { void deleteJob(phase.job).catch(() => {}); reset(); }}>Delete and convert another file</button>
+              onClick={() => { void deleteJob(phase.job).catch(() => {}); reset(); }}>{needsFiles ? "Delete and convert another file" : "Delete and make another"}</button>
           </div>
         </div>
       )}

@@ -892,21 +892,30 @@
    "slug": "heic-to-jpg",
    "name": "HEIC to JPG",
    "category": "image-convert",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "description": "Convert iPhone HEIC photos to JPG.",
+   "accept": [
+    "heic",
+    "heif"
+   ],
+   "output": "JPG",
+   "keywords": "heif iphone apple convert",
+   "live": true,
+   "multiple": true,
+   "popular": true
   },
   {
    "slug": "heic-to-png",
    "name": "HEIC to PNG",
    "category": "image-convert",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "description": "Convert iPhone HEIC photos to PNG.",
+   "accept": [
+    "heic",
+    "heif"
+   ],
+   "output": "PNG",
+   "keywords": "heif iphone apple convert",
+   "live": true,
+   "multiple": true
   },
   {
    "slug": "svg-to-png",
@@ -921,16 +930,6 @@
   {
    "slug": "html-to-pdf",
    "name": "HTML to PDF",
-   "category": "to-pdf",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
-  },
-  {
-   "slug": "qr-code-to-pdf",
-   "name": "QR Code to PDF",
    "category": "to-pdf",
    "description": "Planned for a later phase.",
    "accept": [],
@@ -1332,64 +1331,111 @@
    "live": false
   },
   {
-   "slug": "image-cropper",
+   "slug": "crop-image",
    "name": "Image Cropper",
    "category": "image",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "description": "Draw a box and keep only that part.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp"
+   ],
+   "output": "Same format",
+   "keywords": "crop cut trim jpg",
+   "live": true,
+   "cropper": true
   },
   {
    "slug": "image-background-color",
    "name": "Image Background Color",
    "category": "image",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "description": "Fill the transparent areas of a PNG or WEBP.",
+   "accept": [
+    "png",
+    "webp"
+   ],
+   "output": "Same format",
+   "keywords": "transparent fill",
+   "live": true,
+   "limitation": "Fills transparency only. It does not remove an existing background.",
+   "options": [
+    {
+     "name": "color",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
   },
   {
-   "slug": "image-dpi-changer",
+   "slug": "image-dpi",
    "name": "Image DPI Changer",
    "category": "image",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "description": "Set the print resolution of a JPG or PNG.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png"
+   ],
+   "output": "Same format",
+   "keywords": "resolution print jpg",
+   "live": true,
+   "options": [
+    {
+     "name": "dpi",
+     "label": "DPI (30-2400)",
+     "type": "number",
+     "default": "300"
+    }
+   ]
   },
   {
    "slug": "image-to-base64",
    "name": "Image to Base64",
    "category": "image",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "description": "Turn an image into a Base64 data URI.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp"
+   ],
+   "output": "TXT",
+   "keywords": "encode data uri jpg",
+   "live": true
   },
   {
    "slug": "base64-to-image",
    "name": "Base64 to Image",
    "category": "image",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "description": "Turn Base64 text (saved as .txt) back into an image.",
+   "accept": [
+    "txt"
+   ],
+   "output": "JPG / PNG / WEBP",
+   "keywords": "decode data uri",
+   "live": true
   },
   {
-   "slug": "image-metadata-viewer",
+   "slug": "image-metadata",
    "name": "Image Metadata Viewer",
    "category": "image",
-   "description": "Planned for a later phase.",
-   "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "description": "See size, camera details and whether a photo stores location.",
+   "accept": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp",
+    "bmp",
+    "tif",
+    "tiff",
+    "heic",
+    "heif"
+   ],
+   "output": "TXT",
+   "keywords": "exif gps privacy jpg",
+   "live": true
   },
   {
    "slug": "extract-images-from-pdf",
@@ -1425,11 +1471,47 @@
    "slug": "qr-code-generator",
    "name": "QR Code Generator",
    "category": "advanced",
-   "description": "Planned for a later phase.",
+   "description": "Make a QR code from a link or text, as PNG, SVG or PDF.",
    "accept": [],
-   "output": "",
-   "keywords": "",
-   "live": false
+   "output": "PNG / SVG / PDF",
+   "keywords": "qr link url barcode pdf",
+   "live": true,
+   "min": 0,
+   "options": [
+    {
+     "name": "text",
+     "label": "Link or text",
+     "type": "text",
+     "placeholder": "https://example.com",
+     "required": true
+    },
+    {
+     "name": "format",
+     "label": "Format",
+     "type": "select",
+     "default": "png",
+     "choices": [
+      [
+       "png",
+       "PNG"
+      ],
+      [
+       "svg",
+       "SVG"
+      ],
+      [
+       "pdf",
+       "PDF"
+      ]
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "Size (4-30)",
+     "type": "number",
+     "default": "10"
+    }
+   ]
   },
   {
    "slug": "document-metadata-viewer",

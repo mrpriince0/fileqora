@@ -40,8 +40,8 @@ export default async function ToolPage({ params }: Props) {
         {tool.limitation && <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200"><strong>Please note:</strong> {tool.limitation}</p>}
         <ToolRunner key={tool.slug} tool={tool} />
         <Faq items={[
-          [`How do I use ${tool.name}?`, "Add your file, adjust the settings if any, press Process, then download the result."],
-          ["Which files are supported?", `${tool.accept.join(", ").toUpperCase()}, up to 50 MB each by default.`],
+          [`How do I use ${tool.name}?`, tool.accept.length ? "Add your file, adjust the settings if any, press Process, then download the result." : "Fill in the fields, press Process, then download the result."],
+          ["Which files are supported?", tool.accept.length ? `${tool.accept.join(", ").toUpperCase()}, up to 50 MB each by default.` : "No upload is needed for this tool."],
           ["Are my files stored?", "No permanent storage. Uploads are removed after processing and results after about an hour."],
         ]} />
       </div>

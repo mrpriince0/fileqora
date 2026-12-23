@@ -1,12 +1,14 @@
 from pathlib import Path
 
 import img2pdf
+import pi_heif
 from PIL import Image, ImageOps
 
 from ..core.config import get_settings
 from ..core.errors import ToolError
 from .common import Result, bundle, int_option
 
+pi_heif.register_heif_opener()  # decode-only HEIC support
 FORMATS = {"jpg": "JPEG", "png": "PNG", "webp": "WEBP"}
 INPUTS = ("jpg", "png", "webp")
 

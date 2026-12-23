@@ -8,7 +8,8 @@ from .errors import ToolError
 
 OLE = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 OOXML_MAIN = {"docx": "word/document.xml", "xlsx": "xl/workbook.xml", "pptx": "ppt/presentation.xml"}
-ALIASES = {"jpeg": "jpg", "tif": "tiff"}
+ALIASES = {"jpeg": "jpg", "tif": "tiff", "heif": "heic"}
+HEIF_BRANDS = (b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"mif1", b"msf1")
 MIME_PREFIXES = {
     "pdf": ("application/pdf",),
     "jpg": ("image/jpeg",), "png": ("image/png",), "webp": ("image/webp",),
@@ -39,6 +40,7 @@ def validate_content(path: Path, ext: str, settings: Settings) -> None:
         "webp": lambda: head[:4] == b"RIFF" and head[8:12] == b"WEBP",
         "bmp": lambda: head.startswith(b"BM"),
         "tiff": lambda: head[:4] in (b"II*\x00", b"MM\x00*"),
+        "heic": lambda: head[4:8] == b"ftyp" and head[8:12] in HEIF_BRANDS,
         "rtf": lambda: head.startswith(b"{\\rtf"),
         "txt": lambda: b"\x00" not in head,
         "csv": lambda: b"\x00" not in head,

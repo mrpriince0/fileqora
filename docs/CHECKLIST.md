@@ -44,6 +44,15 @@
 | Add Watermark | /api/v1/tools/add-watermark | ReportLab + pypdf | Latin text only |
 | Add Page Numbers | /api/v1/tools/add-page-numbers | ReportLab + pypdf | - |
 | Organize PDF (thumbnails) | /api/v1/tools/organize-pdf | pdf.js (browser) + pypdf | Up to 300 pages |
+| Image Cropper | /api/v1/tools/crop-image | Pillow | - |
+| HEIC to JPG | /api/v1/tools/heic-to-jpg | pi-heif + Pillow | First image only |
+| HEIC to PNG | /api/v1/tools/heic-to-png | pi-heif + Pillow | First image only |
+| Image Background Color | /api/v1/tools/image-background-color | Pillow | Transparency only |
+| Image DPI Changer | /api/v1/tools/image-dpi | Pillow | JPG is re-encoded |
+| Image Metadata Viewer | /api/v1/tools/image-metadata | Pillow | - |
+| Image to Base64 | /api/v1/tools/image-to-base64 | Python base64 | 10 MB limit |
+| Base64 to Image | /api/v1/tools/base64-to-image | Pillow | Input is a .txt file |
+| QR Code Generator | /api/v1/tools/qr-code-generator | segno | PNG, SVG or PDF |
 
 ## Not built yet (shown as 'Coming soon', no working button)
 
@@ -51,11 +60,8 @@
 - [ ] PDF to PowerPoint
 - [ ] PDF to HTML
 - [ ] PDF to PDF/A
-- [ ] HEIC to JPG
-- [ ] HEIC to PNG
 - [ ] SVG to PNG
 - [ ] HTML to PDF
-- [ ] QR Code to PDF
 - [ ] Excel to JPG
 - [ ] Excel to HTML
 - [ ] Word to JPG
@@ -78,16 +84,9 @@
 - [ ] Sign PDF
 - [ ] Redact PDF
 - [ ] PDF Metadata Editor
-- [ ] Image Cropper
-- [ ] Image Background Color
-- [ ] Image DPI Changer
-- [ ] Image to Base64
-- [ ] Base64 to Image
-- [ ] Image Metadata Viewer
 - [ ] Extract Images from PDF
 - [ ] Compare PDFs
 - [ ] Repair PDF
-- [ ] QR Code Generator
 - [ ] Document Metadata Viewer
 
 ## Platform

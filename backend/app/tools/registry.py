@@ -1,5 +1,5 @@
 """slug -> handler. To add a tool: write a function, register it here, add it to tools.json."""
-from . import edit, image, ocr, office, pdf
+from . import edit, extras, image, ocr, office, pdf
 from .common import Tool
 
 PDF = ("pdf",)
@@ -44,6 +44,15 @@ HANDLERS: dict[str, Tool] = {
     "resize-image": Tool(image.resize, image.INPUTS, max_files=20),
     "rotate-image": Tool(image.rotate, image.INPUTS),
     "flip-image": Tool(image.flip, image.INPUTS),
+    "crop-image": Tool(extras.crop, image.INPUTS),
+    "heic-to-jpg": Tool(image.converter("jpg"), ("heic",), max_files=20),
+    "heic-to-png": Tool(image.converter("png"), ("heic",), max_files=20),
+    "image-background-color": Tool(extras.background, ("png", "webp")),
+    "image-dpi": Tool(extras.change_dpi, ("jpg", "png")),
+    "image-metadata": Tool(extras.metadata, RASTER + ("heic",)),
+    "image-to-base64": Tool(extras.to_base64, image.INPUTS),
+    "base64-to-image": Tool(extras.from_base64, ("txt",)),
+    "qr-code-generator": Tool(extras.qr_code, (), min_files=0, max_files=0),
     "ocr-image": Tool(ocr.ocr_image, RASTER),
     "ocr-pdf": Tool(ocr.ocr_pdf, PDF),
 }

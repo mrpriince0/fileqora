@@ -247,3 +247,44 @@ def test_organize(run):
     assert [p.extract_text().strip()[-1] for p in out] == ["3", "1", "3"]
     assert [p.rotation for p in out] == [0, 90, 0]
     run("organize-pdf", [PDF], '{"order":"9"}', expect="failed")
+
+
+def test_crop_and_dpi(run):
+    source = ("a.jpg", make_image())
+    assert image_of(run("crop-image", [source], '{"x":25,"y":0,"w":50,"h":50}')[1]).size == (200, 150)
+    run("crop-image", [source], '{"x":90,"y":0,"w":50,"h":50}', expect="failed")
+    assert round(image_of(run("image-dpi", [source], '{"dpi":300}')[1]).info["dpi"][0]) == 300
+    assert b"Size: 400 x 300" in run("image-metadata", [source])[1]
+
+
+def test_background_colour(run):
+    clear = Image.new("RGBA", (20, 20), (0, 0, 0, 0))
+    _, data = run("image-background-color", [("a.png", dump(lambda b: clear.save(b, "PNG")))], '{"color":"#ff0000"}')
+    assert image_of(data).convert("RGB").getpixel((5, 5)) == (255, 0, 0)
+
+
+def test_base64_round_trip(run):
+    original = make_image("PNG")
+    _, encoded = run("image-to-base64", [("a.png", original)])
+    _, decoded = run("base64-to-image", [("a.txt", encoded)])
+    assert image_of(decoded).format == "PNG" and image_of(decoded).size == (400, 300)
+    run("base64-to-image", [("a.txt", b"not base64!!")], expect="failed")
+
+
+@pytest.mark.parametrize("slug,fmt", [("heic-to-jpg", "JPEG"), ("heic-to-png", "PNG")])
+def test_heic(run, slug, fmt):
+    pillow_heif = pytest.importorskip("pillow_heif")
+    source = dump(lambda b: pillow_heif.from_pillow(Image.new("RGB", (64, 48), "navy")).save(b))
+    result = image_of(run(slug, [("IMG_1.HEIC", source)])[1])
+    assert result.format == fmt and result.size == (64, 48)
+
+
+def test_qr_code(client, run):
+    import cv2
+    import numpy
+
+    _, data = run("qr-code-generator", [], '{"text":"https://example.com/fileqora"}')
+    decoded = cv2.QRCodeDetector().detectAndDecode(numpy.array(image_of(data).convert("L")))[0]
+    assert decoded == "https://example.com/fileqora"
+    assert run("qr-code-generator", [], '{"text":"x","format":"pdf"}')[1].startswith(b"%PDF")
+    assert b"<svg" in run("qr-code-generator", [], '{"text":"x","format":"svg"}')[1]
