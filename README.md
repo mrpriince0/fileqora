@@ -41,3 +41,6 @@ npm run dev
 
 ## License
 AGPL-3.0. See [LICENSE](LICENSE).
+
+## Live demo
+https://fileqora.vercel.app
