@@ -5,6 +5,7 @@ import { formatBytes } from "@/lib/api";
 
 function Preview({ file }: { file: File }) {
   const [url, setUrl] = useState("");
+  const [brokenUrl, setBrokenUrl] = useState("");
   const isImage = /^image\/(jpeg|png|webp|bmp)$/.test(file.type);
   useEffect(() => {
     if (!isImage) return;
@@ -13,7 +14,7 @@ function Preview({ file }: { file: File }) {
     return () => URL.revokeObjectURL(next);
   }, [file, isImage]);
   // eslint-disable-next-line @next/next/no-img-element
-  return url ? <img src={url} alt="" className="size-12 rounded-lg object-cover" /> : <FileText className="size-12 p-2 text-slate-400" />;
+  return url && url !== brokenUrl ? <img src={url} alt="" onError={() => setBrokenUrl(url)} className="size-12 rounded-lg object-cover" /> : <FileText className="size-12 p-2 text-slate-400" />;
 }
 
 export default function FileList({ files, onChange }: { files: File[]; onChange: (f: File[]) => void }) {
