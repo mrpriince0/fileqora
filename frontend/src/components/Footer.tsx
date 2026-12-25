@@ -10,9 +10,10 @@ export default function Footer() {
         <div><Logo /><p className="mt-2 text-sm text-slate-500">Every File. One Smart Solution.</p></div>
         <ul className="flex flex-wrap gap-4 text-sm">
           {links.map(([label, href]) => <li key={href}><Link className="hover:text-violet" href={href}>{label}</Link></li>)}
+                    <li><a className="hover:text-violet" href="https://github.com/mrpriince0/fileqora" target="_blank" rel="noopener noreferrer">Source Code</a></li>
         </ul>
       </div>
-      <p className="wrap mt-6 text-xs text-slate-500">© {new Date().getFullYear()} FILEQORA. All rights reserved.</p>
+            <p className="wrap mt-6 text-xs text-slate-500">© {new Date().getFullYear()} FILEQORA. Licensed under AGPL-3.0.</p>
     </footer>
   );
 }
