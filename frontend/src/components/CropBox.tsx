@@ -8,6 +8,7 @@ const clamp = (n: number) => Math.min(100, Math.max(0, n));
 /** Drag on the picture to choose the part to keep. Values are percentages. */
 export default function CropBox({ file, onChange }: { file: File; onChange: (v: Record<string, string>) => void }) {
   const [url, setUrl] = useState("");
+  const [broken, setBroken] = useState(false);
   const [area, setArea] = useState<Area>(whole);
   const start = useRef<{ x: number; y: number } | null>(null);
 
@@ -15,6 +16,7 @@ export default function CropBox({ file, onChange }: { file: File; onChange: (v: 
     const next = URL.createObjectURL(file);
     setUrl(next);
     setArea(whole);
+    setBroken(false);
     return () => URL.revokeObjectURL(next);
   }, [file]);
 
@@ -26,6 +28,16 @@ export default function CropBox({ file, onChange }: { file: File; onChange: (v: 
     const box = e.currentTarget.getBoundingClientRect();
     return { x: clamp(((e.clientX - box.left) / box.width) * 100), y: clamp(((e.clientY - box.top) / box.height) * 100) };
   };
+
+  if (broken) {
+    return (
+      <div className="card p-4 text-center">
+        <p role="alert" className="text-sm text-amber-700">
+          Preview is not available, so cropping is off. HEIC and TIFF photos can still be processed; otherwise the file may be damaged.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="card p-4 text-center">
@@ -41,7 +53,7 @@ export default function CropBox({ file, onChange }: { file: File; onChange: (v: 
         onPointerUp={() => { start.current = null; }}
         onPointerCancel={() => { start.current = null; }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {url && <img src={url} alt="Image to crop" draggable={false} className="max-h-96 max-w-full cursor-crosshair" />}
+                {url && <img src={url} alt="Image to crop" onError={() => setBroken(true)} draggable={false} className="max-h-96 max-w-full cursor-crosshair" />}
         <div className="pointer-events-none absolute border-2 border-violet shadow-[0_0_0_9999px_rgba(0,0,0,0.5)]"
           style={{ left: `${area.x}%`, top: `${area.y}%`, width: `${area.w}%`, height: `${area.h}%` }} />
       </div>
