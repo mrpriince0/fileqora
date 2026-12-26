@@ -16,6 +16,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install LibreOffice, Tesseract and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-writer libreoffice-calc libreoffice-impress \
+            tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin \
+            fonts-dejavu fonts-liberation fonts-noto-core
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest
 
