@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import SearchBox from "./SearchBox";
 
 const links = [
   ["Home", "/"], ["All Tools", "/all-tools"], ["Student Tools", "/all-tools?category=students"], ["PDF Tools", "/all-tools?category=pdf"],
@@ -25,6 +26,7 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+                    <SearchBox />
           <ThemeToggle />
           <button className="p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
             {open ? <X /> : <Menu />}
