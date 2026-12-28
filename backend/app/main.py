@@ -27,7 +27,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         yield
         task.cancel()
 
-    app = FastAPI(title="FILEQORA API", version="0.1.0", lifespan=lifespan)
+    docs = settings.enable_api_docs
+    app = FastAPI(title="FILEQORA API", version="0.1.0", lifespan=lifespan, docs_url="/docs" if docs else None,
+                  redoc_url=None, openapi_url="/openapi.json" if docs else None)
     app.state.settings = settings
     app.state.limiter = RateLimiter(settings.rate_limit_per_minute)
     app.add_middleware(BodyLimitMiddleware, max_bytes=(settings.max_total_mb + 1) * 1024 * 1024)

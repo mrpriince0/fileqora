@@ -75,6 +75,9 @@ class JobManager:
     def create(self, tool: str) -> Job:
         if sum(j.status in ("queued", "processing") for j in self.jobs.values()) >= self.settings.max_pending_jobs:
             raise ToolError("The server is busy. Please try again in a minute.")
+        finished = sorted((j for j in self.jobs.values() if j.status in ("done", "failed")), key=lambda j: j.created)
+        for old in finished[: max(0, len(self.jobs) + 1 - self.settings.max_stored_jobs)]:
+            self.discard(old)  # protects the disk from being filled
         job_id = secrets.token_hex(16)
         directory = self.settings.storage_dir / job_id
         (directory / "in").mkdir(parents=True, mode=0o700)

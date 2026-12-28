@@ -39,6 +39,8 @@ async def run_tool(request: Request, slug: str, files: list[UploadFile] = File(d
     state = request.app.state
     settings = state.settings
     client = request.client.host if request.client else "unknown"
+    if settings.client_ip_header:  # otherwise every visitor shares the proxy's address
+        client = request.headers.get(settings.client_ip_header) or client
     if not state.limiter.allow(client):
         raise HTTPException(429, "Too many requests. Please wait a minute.")
     handler = HANDLERS.get(slug)
@@ -47,9 +49,10 @@ async def run_tool(request: Request, slug: str, files: list[UploadFile] = File(d
     if slug == "pdf-to-word" and not settings.enable_pdf_to_word:
         raise HTTPException(503, "PDF to Word is disabled on this server.")
     try:
-        parsed = json.loads(options)
-        assert isinstance(parsed, dict) and len(options) < 4000
-    except (ValueError, AssertionError):
+        parsed = json.loads(options) if len(options) < 4000 else None
+    except (ValueError, RecursionError):
+        parsed = None
+    if not isinstance(parsed, dict):
         raise HTTPException(422, "Invalid options.")
     if not handler.min_files <= len(files) <= min(handler.max_files, settings.max_files):
         raise HTTPException(422, f"This tool accepts {handler.min_files}-{min(handler.max_files, settings.max_files)} file(s).")

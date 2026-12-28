@@ -1,7 +1,8 @@
 """Content-based file checks. Extensions and client MIME types are never trusted alone."""
-import re
 import zipfile
 from pathlib import Path
+
+from defusedxml import ElementTree
 
 from .config import Settings
 from .errors import ToolError
@@ -79,12 +80,24 @@ def _check_ooxml(path: Path, ext: str) -> None:
                 raise ToolError("This document expands to an unsafe size.")
             if any(name.lower().endswith("vbaproject.bin") for name in names):
                 raise ToolError("Documents containing macros are not accepted.")
-            for name in names:
-                if not name.endswith(".rels"):
-                    continue
-                xml = archive.read(name).decode("utf-8", "ignore")
-                for rel in re.findall(r"<(?:\w+:)?Relationship\b[^>]*>", xml):
-                    if re.search(r"TargetMode\s*=\s*[\"']External", rel) and "/hyperlink" not in rel:
-                        raise ToolError("Documents with externally linked content are not accepted.")
+            for info in infos:
+                if info.filename.lower().endswith(".rels"):
+                    _check_rels(archive, info)
     except zipfile.BadZipFile as exc:
         raise ToolError("The document is corrupted or password protected.") from exc
+
+
+def _check_rels(archive: zipfile.ZipFile, info: zipfile.ZipInfo) -> None:
+    """A real XML parser, so encoded values or UTF-16 files cannot hide an external link."""
+    broken = ToolError("The document is corrupted or unsafe.")
+    if info.file_size > 2 * 1024 * 1024:
+        raise broken
+    try:
+        root = ElementTree.fromstring(archive.read(info), forbid_dtd=True)
+    except Exception as exc:
+        raise broken from exc
+    for element in root.iter():
+        attributes = {key.rsplit("}", 1)[-1]: value for key, value in element.attrib.items()}
+        if attributes.get("TargetMode", "").strip().lower() == "external" \
+                and not attributes.get("Type", "").endswith("/hyperlink"):
+            raise ToolError("Documents with externally linked content are not accepted.")

@@ -322,3 +322,29 @@ def test_photo_resizer_rejects_bad_unit_size(run):
     source = [("p.jpg", make_image())]
     assert "between 20 and 4000" in run("photo-signature-resizer", source, '{"unit":"inch","width":200}', expect="failed")
     run("photo-signature-resizer", source, '{"unit":"feet"}', expect="failed")
+
+
+def _docx_with_rels(rels: bytes) -> bytes:
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as archive:
+        archive.writestr("word/document.xml", "<x/>")
+        archive.writestr("word/_rels/document.xml.rels", rels)
+    return out.getvalue()
+
+
+def test_hidden_external_links_rejected(run):
+    rel = ('<Relationships><Relationship Id="a" Type="http://x/image" Target="http://127.0.0.1/a" '
+           'TargetMode="{}"/></Relationships>')
+    for data in (rel.format("&#69;xternal").encode(), rel.format("External").encode("utf-16"),
+                 rel.format("External").replace("http://x/image", "x").encode()):
+        run("word-to-pdf", [("a.docx", _docx_with_rels(data))], expect="rejected")
+
+
+def test_api_docs_are_private(client):
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        assert client.get(path).status_code == 404
+
+
+def test_deeply_nested_options_rejected(client):
+    response = client.post("/api/v1/tools/merge-pdf", data={"options": "[" * 3000})
+    assert response.status_code == 422

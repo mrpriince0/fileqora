@@ -1,3 +1,4 @@
+import os
 import tempfile
 from functools import lru_cache
 from pathlib import Path
@@ -20,6 +21,10 @@ class Settings(BaseSettings):
     job_timeout_seconds: int = 180
     max_concurrent_jobs: int = 2
     max_pending_jobs: int = 20
+    max_stored_jobs: int = 60  # oldest finished results are dropped beyond this
+    enable_api_docs: bool = False  # /docs and /openapi.json, for local development only
+    # Header holding the visitor's real IP, set by a trusted proxy. Render sits behind Cloudflare.
+    client_ip_header: str = "cf-connecting-ip" if os.environ.get("RENDER") else ""
     retention_minutes: int = 60
     cleanup_interval_minutes: int = 15
     rate_limit_per_minute: int = 20
