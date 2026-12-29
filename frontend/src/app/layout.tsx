@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { SITE_URL } from "@/lib/site";
+import { OG_IMAGE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "FILEQORA — Every File. One Smart Solution.", template: "%s | FILEQORA" },
   description: "Convert, compress, edit and manage your files effortlessly with FILEQORA.",
-  openGraph: { siteName: "FILEQORA", type: "website" },
+  openGraph: { siteName: "FILEQORA", type: "website", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image" },
 };
 
 // Runs before paint: saved preference first, otherwise the system theme.

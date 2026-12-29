@@ -4,7 +4,7 @@ import Faq from "@/components/Faq";
 import ToolCard from "@/components/ToolCard";
 import ToolRunner from "@/components/ToolRunner";
 import { MAX_MB } from "@/lib/api";
-import { SITE_URL } from "@/lib/site";
+import { OG_IMAGE, SITE_URL } from "@/lib/site";
 import { getTool, liveTools } from "@/lib/tools";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title, description: tool.description,
     alternates: { canonical: `/${tool.slug}` },
-    openGraph: { title, description: tool.description, url: `/${tool.slug}` },
+    openGraph: { title, description: tool.description, url: `/${tool.slug}`, siteName: "FILEQORA", type: "website", images: [OG_IMAGE] },
   };
 }
 
